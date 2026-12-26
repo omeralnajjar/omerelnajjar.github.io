@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عمر النجار | Omar Al-Najjar — Data Analysis & Reporting Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0F172A;
+      --accent: #0EA5E9;
+      --accent-dark: #0284C7;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ar);
+      line-height: 1.75;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .lang-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 60px;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 25px rgba(14, 165, 233, 0.22);
+      overflow: hidden;
+      border: 4px solid #FFFFFF;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-line {
+      width: 48px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 99px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    /* About */
+    .about-card {
+      max-width: 820px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .skill-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .edu-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .edu-uni {
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .edu-year {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #E0F2FE;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-soon {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .project-card h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .project-meta {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .project-meta strong {
+      color: var(--primary);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .project-link {
+      margin-top: auto;
+      display: inline-block;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--primary);
+      transition: all 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 20px 36px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+
+    /* Scroll to top button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 24px;
+      inset-inline-end: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+      z-index: 90;
+    }
+
+    #scrollTopBtn:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    #scrollTopBtn.show {
+      display: flex;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 52px 0 40px;
+      }
+      section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="brand-dot"></span>
+        <span id="navBrand"></span>
+      </a>
+      <ul class="nav-links" id="navLinks"></ul>
+      <button class="lang-btn" id="langToggle" type="button"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero container">
+      <div class="avatar-wrap" id="avatarContainer"></div>
+      <h1 id="heroName"></h1>
+      <p class="subtitle" id="heroTitle"></p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary" id="heroCtaProjects"></a>
+        <a href="#contact" class="btn-outline" id="heroCtaContact"></a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container">
+      <div class="section-header">
+        <h2 id="aboutHeading"></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="card about-card">
+        <p id="aboutText"></p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container">
+      <div class="section-header">
+        <h2 id="skillsHeading"></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid" id="skillsList"></div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="container">
+      <div class="section-header">
+        <h2 id="eduHeading"></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="edu-grid" id="eduList"></div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container">
+      <div class="section-header">
+        <h2 id="projectsHeading"></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="projects-grid" id="projectsList"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container">
+      <div class="section-header">
+        <h2 id="contactHeading"></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="card contact-card">
+        <p id="contactSubtitle"></p>
+        <div class="contact-links" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footerText"></footer>
+
+  <button id="scrollTopBtn" type="button" aria-label="Scroll to top">↑</button>
+
+  <script>
+    /* =====================================================================
+       كل محتوى الصفحة موجود هنا لتسهيل التعديل والإضافة لاحقاً
+       All portfolio content is centralized here for easy future edits
+       ===================================================================== */
+    const portfolioData = {
+      // ضع مسار صورتك هنا مثل: "images/photo.jpg" أو اتركه فارغاً لعرض الأحرف الأولى
+      photoUrl: "",
+      initials: "OA",
+
+      name: {
+        ar: "عمر النجار",
+        en: "Omar Al-Najjar"
+      },
+      title: {
+        ar: "أخصائي تحليل بيانات وتقارير",
+        en: "Data Analysis & Reporting Specialist"
+      },
+      about: {
+        ar: "أخصائي تحليل بيانات وتقارير أجمع بين الدقة التحليلية لخلفية الهندسة الكهربائية والفهم الاستراتيجي لماجستير إدارة الأعمال. أركّز حالياً على توظيف أدوات ذكاء الأعمال وتنظيف البيانات لتحويل البيانات الخام إلى رؤى واضحة وتقارير عملية تدعم اتخاذ القرار. أتطلع للمساهمة في مشاريع تخلق قيمة حقيقية من خلال البيانات المنظمة والتصور البصري الفعّال.",
+        en: "Data Analysis & Reporting Specialist combining the analytical rigor of an Electrical Engineering background with the strategic perspective of an MBA. Focused on leveraging business intelligence and data cleaning tools to transform raw data into clear, actionable insights and decision-ready reports. Eager to contribute to impactful projects through structured data and effective visual storytelling."
+      },
+      skills: {
+        ar: [
+          "Excel المتقدم (Advanced Excel)",
+          "تنظيف وتجهيز البيانات (Data Cleaning)",
+          "Power BI",
+          "Tableau",
+          "SQL",
+          "تصور البيانات وإعداد التقارير",
+          "إعداد الاستبيانات وجمع البيانات (KoboToolbox)"
+        ],
+        en: [
+          "Advanced Excel",
+          "Data Cleaning",
+          "Power BI",
+          "Tableau",
+          "SQL",
+          "Data Visualization & Reporting",
+          "Survey Design & Data Collection (KoboToolbox)"
+        ]
+      },
+      education: [
+        {
+          degree: {
+            ar: "ماجستير إدارة أعمال",
+            en: "Master of Business Administration (MBA)"
+          },
+          university: {
+            ar: "الجامعة الإسلامية بغزة",
+            en: "Islamic University of Gaza"
+          },
+          year: {
+            ar: "[سنة التخرج]",
+            en: "[Graduation Year]"
+          }
+        },
+        {
+          degree: {
+            ar: "بكالوريوس هندسة كهربائية",
+            en: "Bachelor of Electrical Engineering"
+          },
+          university: {
+            ar: "الجامعة الإسلامية بغزة",
+            en: "Islamic University of Gaza"
+          },
+          year: {
+            ar: "[سنة التخرج]",
+            en: "[Graduation Year]"
+          }
+        }
+      ],
+      // اترك أي رابط فارغاً ليختفي تلقائياً من الصفحة
+      contact: {
+        email: "Om.najjar2010@gmail.com",
+        linkedin: "",
+        github: "",
+        tableau: ""
+      },
+      categories: [
+        "All",
+        "Data Cleaning",
+        "SQL",
+        "Advanced Excel",
+        "Tableau",
+        "Power BI"
+      ],
+      // كل مشروع يتبع هيكل دراسة الحالة: العنوان، المشكلة، البيانات، الأدوات، الخطوات، أهم النتائج، التوصية، صورة، رابط
+      projects: [
+        {
+          category: "Data Cleaning",
+          comingSoon: true,
+          title: { ar: "مشروع تنظيف وتجهيز البيانات — قريباً", en: "Data Cleaning Project — Coming Soon" },
+          problem: { ar: "قريباً", en: "Coming soon" },
+          data: { ar: "قريباً", en: "Coming soon" },
+          tools: { ar: "Excel / Power Query", en: "Excel / Power Query" },
+          steps: { ar: "قريباً", en: "Coming soon" },
+          results: { ar: "قريباً", en: "Coming soon" },
+          recommendation: { ar: "قريباً", en: "Coming soon" },
+          image: "",
+          link: ""
+        },
+        {
+          category: "SQL",
+          comingSoon: true,
+          title: { ar: "مشروع تحليل قواعد البيانات بـ SQL — قريباً", en: "SQL Analysis Project — Coming Soon" },
+          problem: { ar: "قريباً", en: "Coming soon" },
+          data: { ar: "قريباً", en: "Coming soon" },
+          tools: { ar: "SQL", en: "SQL" },
+          steps: { ar: "قريباً", en: "Coming soon" },
+          results: { ar: "قريباً", en: "Coming soon" },
+          recommendation: { ar: "قريباً", en: "Coming soon" },
+          image: "",
+          link: ""
+        },
+        {
+          category: "Advanced Excel",
+          comingSoon: true,
+          title: { ar: "مشروع لوحة متابعة بـ Excel المتقدم — قريباً", en: "Advanced Excel Dashboard — Coming Soon" },
+          problem: { ar: "قريباً", en: "Coming soon" },
+          data: { ar: "قريباً", en: "Coming soon" },
+          tools: { ar: "Advanced Excel", en: "Advanced Excel" },
+          steps: { ar: "قريباً", en: "Coming soon" },
+          results: { ar: "قريباً", en: "Coming soon" },
+          recommendation: { ar: "قريباً", en: "Coming soon" },
+          image: "",
+          link: ""
+        },
+        {
+          category: "Tableau",
+          comingSoon: true,
+          title: { ar: "مشروع تصور بيانات بـ Tableau — قريباً", en: "Tableau Visualization — Coming Soon" },
+          problem: { ar: "قريباً", en: "Coming soon" },
+          data: { ar: "قريباً", en: "Coming soon" },
+          tools: { ar: "Tableau", en: "Tableau" },
+          steps: { ar: "قريباً", en: "Coming soon" },
+          results: { ar: "قريباً", en: "Coming soon" },
+          recommendation: { ar: "قريباً", en: "Coming soon" },
+          image: "",
+          link: ""
+        },
+        {
+          category: "Power BI",
+          comingSoon: true,
+          title: { ar: "مشروع لوحة ذكاء أعمال بـ Power BI — قريباً", en: "Power BI Dashboard — Coming Soon" },
+          problem: { ar: "قريباً", en: "Coming soon" },
+          data: { ar: "قريباً", en: "Coming soon" },
+          tools: { ar: "Power BI", en: "Power BI" },
+          steps: { ar: "قريباً", en: "Coming soon" },
+          results: { ar: "قريباً", en: "Coming soon" },
+          recommendation: { ar: "قريباً", en: "Coming soon" },
+          image: "",
+          link: ""
+        }
+      ]
+    };
+
+    const uiText = {
+      ar: {
+        langBtn: "English",
+        nav: [
+          { href: "#home", label: "الرئيسية" },
+          { href: "#about", label: "نبذة عني" },
+          { href: "#skills", label: "المهارات" },
+          { href: "#education", label: "التعليم" },
+          { href: "#projects", label: "المشاريع" },
+          { href: "#contact", label: "التواصل" }
+        ],
+        ctaProjects: "استعرض المشاريع",
+        ctaContact: "تواصل معي",
+        aboutHeading: "نبذة عني",
+        skillsHeading: "المهارات والأدوات",
+        eduHeading: "التعليم",
+        projectsHeading: "المشاريع",
+        allCat: "الكل",
+        soonBadge: "قريباً",
+        labels: {
+          problem: "المشكلة",
+          data: "البيانات",
+          tools: "الأدوات",
+          steps: "الخطوات",
+          results: "أهم النتائج",
+          recommendation: "التوصية",
+          viewProject: "عرض المشروع"
+        },
+        contactHeading: "التواصل",
+        contactSubtitle: "يسعدني التواصل معك لمناقشة فرص العمل أو مشاريع تحليل البيانات والتقارير.",
+        emailLabel: "البريد الإلكتروني",
+        footer: "© 2026 عمر النجار. جميع الحقوق محفوظة."
+      },
+      en: {
+        langBtn: "العربية",
+        nav: [
+          { href: "#home", label: "Home" },
+          { href: "#about", label: "About" },
+          { href: "#skills", label: "Skills" },
+          { href: "#education", label: "Education" },
+          { href: "#projects", label: "Projects" },
+          { href: "#contact", label: "Contact" }
+        ],
+        ctaProjects: "View Projects",
+        ctaContact: "Contact Me",
+        aboutHeading: "About Me",
+        skillsHeading: "Skills & Tools",
+        eduHeading: "Education",
+        projectsHeading: "Projects",
+        allCat: "All",
+        soonBadge: "Coming Soon",
+        labels: {
+          problem: "Problem",
+          data: "Data",
+          tools: "Tools",
+          steps: "Steps",
+          results: "Key Findings",
+          recommendation: "Recommendation",
+          viewProject: "View Project"
+        },
+        contactHeading: "Contact",
+        contactSubtitle: "Feel free to reach out to discuss data analysis, reporting roles, or collaborations.",
+        emailLabel: "Email",
+        footer: "© 2026 Omar Al-Najjar. All rights reserved."
+      }
+    };
+
+    let currentLang = "ar";
+    let activeCategory = "All";
+
+    function renderAvatar() {
+      const container = document.getElementById("avatarContainer");
+      if (portfolioData.photoUrl) {
+        const img = document.createElement("img");
+        img.src = portfolioData.photoUrl;
+        img.alt = portfolioData.name[currentLang];
+        img.onerror = () => {
+          container.textContent = portfolioData.initials;
+        };
+        container.innerHTML = "";
+        container.appendChild(img);
+      } else {
+        container.textContent = portfolioData.initials;
+      }
+    }
+
+    function renderProjects() {
+      const list = document.getElementById("projectsList");
+      const t = uiText[currentLang];
+      const filtered = activeCategory === "All"
+        ? portfolioData.projects
+        : portfolioData.projects.filter(p => p.category === activeCategory);
+
+      list.innerHTML = filtered.map(p => `
+        <article class="card project-card">
+          ${p.image ? `<img src="${p.image}" alt="${p.title[currentLang]}" class="project-img" onerror="this.style.display='none'" />` : ""}
+          <div class="project-top">
+            <span class="project-cat">${p.category}</span>
+            ${p.comingSoon ? `<span class="badge-soon">${t.soonBadge}</span>` : ""}
+          </div>
+          <h3>${p.title[currentLang]}</h3>
+          <ul class="project-meta">
+            <li><strong>${t.labels.problem}:</strong> ${p.problem[currentLang]}</li>
+            <li><strong>${t.labels.data}:</strong> ${p.data[currentLang]}</li>
+            <li><strong>${t.labels.tools}:</strong> ${p.tools[currentLang]}</li>
+            <li><strong>${t.labels.steps}:</strong> ${p.steps[currentLang]}</li>
+            <li><strong>${t.labels.results}:</strong> ${p.results[currentLang]}</li>
+            <li><strong>${t.labels.recommendation}:</strong> ${p.recommendation[currentLang]}</li>
+          </ul>
+          ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link">${t.labels.viewProject} →</a>` : ""}
+        </article>
+      `).join("");
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      const t = uiText[currentLang];
+      bar.innerHTML = portfolioData.categories.map(cat => {
+        const label = cat === "All" ? t.allCat : cat;
+        const activeClass = cat === activeCategory ? "active" : "";
+        return `<button class="filter-btn ${activeClass}" type="button" data-cat="${cat}">${label}</button>`;
+      }).join("");
+
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderContact() {
+      const links = document.getElementById("contactLinks");
+      const c = portfolioData.contact;
+      const items = [];
+      if (c.email) {
+        items.push(`<a href="mailto:${c.email}" class="contact-item">✉ ${c.email}</a>`);
+      }
+      if (c.linkedin) {
+        items.push(`<a href="${c.linkedin}" target="_blank" rel="noopener noreferrer" class="contact-item">LinkedIn</a>`);
+      }
+      if (c.github) {
+        items.push(`<a href="${c.github}" target="_blank" rel="noopener noreferrer" class="contact-item">GitHub</a>`);
+      }
+      if (c.tableau) {
+        items.push(`<a href="${c.tableau}" target="_blank" rel="noopener noreferrer" class="contact-item">Tableau Public</a>`);
+      }
+      links.innerHTML = items.join("");
+    }
+
+    function renderPage() {
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+      const t = uiText[currentLang];
+
+      document.getElementById("navBrand").textContent = portfolioData.name[currentLang];
+      document.getElementById("langToggle").textContent = t.langBtn;
+      document.getElementById("navLinks").innerHTML = t.nav.map(item =>
+        `<li><a href="${item.href}">${item.label}</a></li>`
+      ).join("");
+
+      renderAvatar();
+      document.getElementById("heroName").textContent = portfolioData.name[currentLang];
+      document.getElementById("heroTitle").textContent = portfolioData.title[currentLang];
+      document.getElementById("heroCtaProjects").textContent = t.ctaProjects;
+      document.getElementById("heroCtaContact").textContent = t.ctaContact;
+
+      document.getElementById("aboutHeading").textContent = t.aboutHeading;
+      document.getElementById("aboutText").textContent = portfolioData.about[currentLang];
+
+      document.getElementById("skillsHeading").textContent = t.skillsHeading;
+      document.getElementById("skillsList").innerHTML = portfolioData.skills[currentLang]
+        .map(s => `<span class="skill-pill">${s}</span>`).join("");
+
+      document.getElementById("eduHeading").textContent = t.eduHeading;
+      document.getElementById("eduList").innerHTML = portfolioData.education
+        .map(e => `
+          <div class="card edu-card">
+            <h3>${e.degree[currentLang]}</h3>
+            <p class="edu-uni">${e.university[currentLang]}</p>
+            <span class="edu-year">${e.year[currentLang]}</span>
+          </div>
+        `).join("");
+
+      document.getElementById("projectsHeading").textContent = t.projectsHeading;
+      renderFilters();
+      renderProjects();
+
+      document.getElementById("contactHeading").textContent = t.contactHeading;
+      document.getElementById("contactSubtitle").textContent = t.contactSubtitle;
+      renderContact();
+
+      document.getElementById("footerText").textContent = t.footer;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      renderPage();
+    });
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        scrollTopBtn.classList.add("show");
+      } else {
+        scrollTopBtn.classList.remove("show");
+      }
+    });
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>
